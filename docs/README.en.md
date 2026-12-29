@@ -2,6 +2,8 @@
 
 Read public GitHub documentation on a phone. Paste a link, enter `owner/repository` or share a link from another app. Start with the built-in guide to explore the reader offline.
 
+**[Download 1.1.0 APK](https://github.com/Bengerthelorf/gitmark/releases/download/v1.1.0/GitMark-1.1.0.apk)** · [Release notes](https://github.com/Bengerthelorf/gitmark/releases/tag/v1.1.0) · [SHA-256 checksum](https://github.com/Bengerthelorf/gitmark/releases/download/v1.1.0/SHA256SUMS)
+
 [简体中文](../README.md) · [Design](design.md) · [Build and test](building.md)
 
 <picture>
@@ -16,6 +18,9 @@ Read public GitHub documentation on a phone. Paste a link, enter `owner/reposito
   <source media="(prefers-color-scheme: dark)" srcset="../screenshot/reader-dark.webp">
   <img src="../screenshot/reader.webp" width="32%" alt="A project README in the native reader">
 </picture>
+
+> [!IMPORTANT]
+> **Upgrading from Flutter** — The APK in release `0.0.1` used a debug signing key. Android requires a fresh install because the signing certificate has changed. Record the repositories and branches you want to keep before uninstalling the old app. Uninstalling erases its local history. GitMark Test can stay installed alongside 1.1.0.
 
 ## Reading a project
 

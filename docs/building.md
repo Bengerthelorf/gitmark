@@ -34,11 +34,24 @@ One UI Design 的源码构建与上游一样使用 Refine 4.4.0 处理三星平�
 | --- | --- | --- |
 | Preview | `com.example.gitmark.test` | 试用包使用与正式版相同的代码优化和资源压缩，使用本机 Android 调试签名。可以与旧版并存，存储相互独立。 |
 | Debug | `com.example.gitmark.test` | 使用 `./gradlew :app:assembleDebug` 构建可调试版本。与同一密钥签名的 Preview 互相覆盖，保留试用数据。 |
-| Release | `com.example.gitmark` | 运行 `./gradlew :app:assembleRelease` 生成未签名包。发布需要项目原签名，仓库不包含私钥。 |
+| Release | `com.example.gitmark` | 运行 `./gradlew :app:assembleRelease` 生成未签名包。从 1.1.0 开始，正式版使用 GitMark 专用发布证书。 |
 
 Debug 和 Preview 共用 `src/main` 下的试用名称与三星主题元数据。正式版在 `src/release` 下覆盖这两个资源。不同电脑默认生成的调试签名不同，本地编译的试用包只有在签名一致时才能直接覆盖安装。
 
-旧版 Flutter 使用 `shared_preferences_android 2.4.6`。同签名、同包名升级后，首次启动会读取 `FlutterSharedPreferences` 里的最近仓库和分支偏好。只导入可识别的公开 GitHub 地址。迁移只进行一次，清空历史后不会重新导入。独立的试用包无法访问原包的偏好文件。
+GitHub 上的 Flutter 版 [0.0.1](https://github.com/Bengerthelorf/gitmark/releases/tag/0.0.1) 使用 Android 调试签名，系统显示的应用版本为 1.0.0。升级到 1.1.0 前请先记下最近仓库和分支，再卸载旧版。卸载会删除应用数据，重新安装后无法自动导入。
+
+自行构建且保留原签名、原包名的用户可以覆盖升级。首次启动会读取 `FlutterSharedPreferences` 里的最近仓库和分支偏好。只导入可识别的公开 GitHub 地址。迁移只进行一次，清空历史后不会重新导入。独立的试用包无法访问原包的偏好文件。
+
+## 校验正式版
+
+从 [GitHub Release](https://github.com/Bengerthelorf/gitmark/releases/tag/v1.1.0) 下载 APK 和 `SHA256SUMS` 到同一目录。以下命令使用 Android SDK Build Tools 中的 `apksigner` 检查签名。
+
+```sh
+sha256sum -c SHA256SUMS
+apksigner verify --verbose --print-certs GitMark-1.1.0.apk
+```
+
+GitMark 正式签名证书的 SHA-256 指纹为 `f0b2be6afe7c4a9b61f0b6af57e2956d4a1778ee67c68530ef9afd9d1e41b8c8`。每个版本的 APK 文件校验值会随文件内容变化。后续覆盖安装需要保留正式签名，私钥不随源码或 APK 分发。
 
 ## 测试与截图
 

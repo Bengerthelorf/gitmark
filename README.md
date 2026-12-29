@@ -6,6 +6,8 @@
 
 在 Android 手机上读 GitHub 项目文档。粘贴仓库、目录或 Markdown 链接，打开后可以直接读到指定章节。
 
+**[下载 1.1.0 APK](https://github.com/Bengerthelorf/gitmark/releases/download/v1.1.0/GitMark-1.1.0.apk)** · [版本说明](https://github.com/Bengerthelorf/gitmark/releases/tag/v1.1.0) · [SHA-256 校验值](https://github.com/Bengerthelorf/gitmark/releases/download/v1.1.0/SHA256SUMS)
+
 [English](docs/README.en.md) · [界面规范](docs/design.md) · [构建与测试](docs/building.md)
 
 <picture>
@@ -24,6 +26,9 @@
 Android 8.0 及以上 · 简体中文、繁體中文、English
 
 </div>
+
+> [!IMPORTANT]
+> **从 Flutter 版升级**　旧版 `0.0.1` 的 APK 使用调试签名，Android 无法直接覆盖安装。请先记下需要保留的仓库和分支，再卸载旧版并安装 1.1.0。卸载会清除旧版的本地记录。独立安装的 GitMark Test 可以保留。
 
 ## 打开项目
 
@@ -58,7 +63,7 @@ GitMark 访问 GitHub 公开 API、原始文件和头像服务。无需账号，
 ./gradlew :app:assemblePreview :app:testDebugUnitTest
 ```
 
-试用包输出到 `app/build/outputs/apk/preview/app-preview.apk`，包名为 `com.example.gitmark.test`，可与原版并排安装。日常开发可改用 `:app:assembleDebug`。升级原版需要使用原包名及相同签名。详见[构建、迁移与截图复现](docs/building.md)。
+试用包输出到 `app/build/outputs/apk/preview/app-preview.apk`，包名为 `com.example.gitmark.test`，可与正式版并排安装。日常开发可改用 `:app:assembleDebug`。详见[构建、签名与截图复现](docs/building.md)。
 
 ## 许可
 
