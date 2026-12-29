@@ -1,129 +1,65 @@
-# GitMark - GitHub Markdown Reader
+<div align="center">
 
-GitMark is a Flutter application that allows users to browse GitHub repositories and read Markdown files directly within the app. It's designed to provide a seamless experience for developers and documentation readers who want to explore markdown files in GitHub repositories.
+<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="80" alt="GitMark">
 
-| Light Theme | | | | |
-| --- | --- | --- | --- | --- |
-| ![Light Theme](screenshot/Screenshot_20250302_102422.png) | | | | |
+# GitMark
 
-## Features
+在 Android 手机上读 GitHub 项目文档。粘贴仓库、目录或 Markdown 链接，打开后可以直接读到指定章节。
 
-- **GitHub Repository Browser**: Enter any public GitHub repository URL to explore its contents
-- **Branch Switching**: Easily switch between different branches of a repository
-- **Markdown Rendering**: View markdown files with proper formatting and styling
-- **LaTeX Support**: Render LaTeX mathematical formulas in markdown files
-- **Image Control**: Option to enable/disable image loading in markdown files
-- **Recent Repositories**: Quick access to recently visited repositories
-- **File Navigation**: Browse through directories and files with an intuitive interface
-- **Path Navigation**: Easy navigation through the repository file structure
-- **Responsive Design**: Works on multiple screen sizes and supports both light and dark themes
+[English](docs/README.en.md) · [界面规范](docs/design.md) · [构建与测试](docs/building.md)
 
-## Getting Started
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshot/home-dark.webp">
+  <img src="screenshot/home.webp" width="32%" alt="首页的链接入口、离线指南和示例仓库">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshot/repository-dark.webp">
+  <img src="screenshot/repository.webp" width="32%" alt="仓库页中的分支、README 和文件夹">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshot/reader-dark.webp">
+  <img src="screenshot/reader.webp" width="32%" alt="阅读器中的项目图标、三列图片和章节">
+</picture>
 
-### Prerequisites
+Android 8.0 及以上 · 简体中文、繁體中文、English
 
-- Flutter SDK (version 3.7.0 or higher)
-- Dart SDK (version 3.0.0 or higher)
-- Any IDE with Flutter support (VS Code, Android Studio, etc.)
+</div>
 
-### Installation
+## 打开项目
 
-1. Clone the repository:
-   ```
-   git clone https://github.com/yourusername/gitmark.git
-   ```
+从浏览器分享链接给 GitMark，或在首页粘贴链接。第一次打开也可以先读内置的离线指南。
 
-2. Navigate to the project directory:
-   ```
-   cd gitmark
-   ```
+| 想打开 | 输入示例 |
+| --- | --- |
+| 公开仓库 | `Bengerthelorf/pikpak-droid` |
+| 项目首页的 README 章节 | [快速上手](https://github.com/Bengerthelorf/pikpak-droid#快速上手) |
+| 指定分支中的目录 | [master 分支的 docs](https://github.com/Bengerthelorf/pikpak-droid/tree/master/docs) |
+| Markdown 的某一节 | [界面规范中的「列表和弹窗」](https://github.com/Bengerthelorf/pikpak-droid/blob/master/docs/design.md#列表和弹窗) |
 
-3. Install dependencies:
-   ```
-   flutter pub get
-   ```
+- **找文档**　README 排在前面。点分支名称切换分支，点搜索图标按文件名或路径查找当前分支中的 Markdown。进入子目录后可从路径栏回到任意上级。
+- **读正文**　轻点底部「目录」跳到章节。行内链接和图片根据文档所在的分支与路径解析。表格和代码块可横向滚动，支持复制代码、预览图片、行内和独立数学公式。
+- **接着看**　首页保留上次读到的文档，点右上角书签收藏。不同分支的阅读位置独立保存。在「设置」清除历史会保留书签。
+- **调整排版**　轻点「Aa」调整字号、主题与图片加载。可以单独指定应用语言。启用三星 One UI 调色板时应用跟随系统，其他 Android 12 及以上设备可以选择壁纸配色。
 
-4. Run the app:
-   ```
-   flutter run
-   ```
+## 数据与限制
 
-## Usage
+GitMark 访问 GitHub 公开 API、原始文件和头像服务。无需账号，受 GitHub 的匿名请求额度限制。只在使用者点击「粘贴」时读取剪贴板。最近 10 个仓库、最近 30 篇文档的位置、书签和设置保存在本机。重新打开在线文档需要网络。
 
-1. Launch the app and enter a GitHub repository URL in the format: `https://github.com/username/repository`
-2. The app will load the repository's default branch and display its contents
-3. Navigate through directories by tapping on folder icons
-4. View markdown files by tapping on markdown file icons (files with .md or .markdown extensions)
-5. When viewing a markdown file:
-   - Toggle images on/off using the image button in the app bar
-   - Use the debug button for detailed information about the markdown content
+图片可能来自第三方 HTTPS 站点。关闭「加载图片」会关闭头像和文档图片的自动请求，仍可逐张点击加载。单篇文档最大 4 MiB，单张图片最大 12 MiB。文件搜索基于 GitHub 返回的文件树，遇到不完整的索引会提示。普通文件和外部网页交给系统打开。
 
-## Dependencies
+## 原生 Android 版
 
-The app uses the following key dependencies:
+这一版使用 Kotlin、Android Views、SESL 8 和 One UI Design。项目界面参考 [PikPak-Droid 的规范](https://github.com/Bengerthelorf/pikpak-droid/blob/master/docs/design.md)。旧 Flutter 版本保留在 Git 历史中。
 
-- `dio`: For network requests to the GitHub API
-- `provider`: For state management
-- `flutter_markdown`: For rendering markdown content
-- `flutter_math_fork`: For rendering mathematical formulas
-- `shared_preferences`: For storing recent repositories and preferences
-- `url_launcher`: For opening links
-- `logging`: For application logging
-- `flutter_markdown_latex`: For enhanced LaTeX support
+准备 JDK 21、Android SDK Platform 37.1 和 Build Tools 36.0.0 后运行以下命令。
 
-## Project Structure
-
-- `lib/models/`: Data models (Repository, ContentItem)
-- `lib/providers/`: State management with ChangeNotifier
-- `lib/services/`: API and storage services
-- `lib/utils/`: Utility functions for parsing GitHub URLs
-- `lib/views/`: Main application screens
-- `lib/widgets/`: Reusable UI components
-- `lib/app.dart`: Application theme and setup
-- `lib/main.dart`: Application entry point
-
-## Error Handling
-
-GitMark includes comprehensive error handling for common issues:
-- Network connectivity problems
-- Invalid GitHub repository URLs
-- API rate limits
-- Missing or inaccessible content
-
-## Configuration
-
-### GitHub API Token (Optional)
-
-To increase the GitHub API rate limit, you can add your GitHub token in the `GitHubService` class:
-
-```dart
-// In GitHubService class
-void setToken(String token) {
-  _dio.options.headers['Authorization'] = 'token $token';
-}
+```sh
+./tools/prepare-oneui.sh
+./gradlew :app:assemblePreview :app:testDebugUnitTest
 ```
 
-## Contributing
+试用包输出到 `app/build/outputs/apk/preview/app-preview.apk`，包名为 `com.example.gitmark.test`，可与原版并排安装。日常开发可改用 `:app:assembleDebug`。升级原版需要使用原包名及相同签名。详见[构建、迁移与截图复现](docs/building.md)。
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+## 许可
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Acknowledgements
-
-- [Flutter](https://flutter.dev/) for the amazing framework
-- [GitHub API](https://docs.github.com/en/rest) for providing access to repository data
-- [flutter_markdown](https://pub.dev/packages/flutter_markdown) for excellent markdown rendering capabilities
-- [flutter_math_fork](https://pub.dev/packages/flutter_math_fork) for LaTeX rendering support
-
----
-
-Built with ❤️ by [Your Name]
+GitMark 沿用原仓库声明的 MIT 许可。第三方组件归各自作者所有，详情见[开源许可](app/src/main/res/raw/notices.txt)。截图中的示例项目是 [PikPak-Droid](https://github.com/Bengerthelorf/pikpak-droid)。

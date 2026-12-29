@@ -1,0 +1,4 @@
+<resources>
+    <color name="launcher">#2D333B</color>
+    <string name="launcher_label" translatable="false">GitMark Test</string>
+</resources>

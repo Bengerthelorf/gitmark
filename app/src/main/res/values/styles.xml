@@ -1,0 +1,23 @@
+<resources>
+    <style name="AppTheme" parent="OneUITheme">
+        <item name="colorAccent">@color/brand</item>
+        <item name="colorPrimary">?attr/colorAccent</item>
+        <item name="colorPrimaryDark">?attr/colorAccent</item>
+        <item name="colorControlActivated">?attr/colorAccent</item>
+        <item name="android:colorAccent">?attr/colorAccent</item>
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:colorBackground">@color/panel</item>
+    </style>
+    <style name="AppTheme.System">
+        <item name="colorAccent">@color/system_accent</item>
+    </style>
+    <style name="AppTheme.Samsung">
+        <item name="colorAccent">@color/samsung_accent</item>
+    </style>
+    <style name="Widget.GitMark.Progress" parent="Widget.AppCompat.ProgressBar">
+        <item name="android:indeterminate">true</item>
+        <item name="android:indeterminateTint">?attr/colorAccent</item>
+    </style>
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="page_inset">16dp</dimen>
+</resources>

@@ -1,0 +1,104 @@
+// Build the public SESL 8 sources as plain Android library projects.
+// Only use the pinned modules' sources, resources and catalog coordinates.
+// Their publication, sample, documentation and lint projects aren't required.
+def part = project.name.substring("sesl-".length())
+def catalog = rootProject.extensions.getByType(VersionCatalogsExtension)
+def library = { String catalogName, String alias ->
+    catalog.named(catalogName).findLibrary(alias).get()
+}
+def localModule = { String name -> rootProject.project(":sesl-" + name) }
+def special = [
+    "design": "dev.oneuiproject.oneui.design", "stub": "io.github.tribalfs.stub",
+    "material": "com.google.android.material", "core-ktx": "androidx.core.ktx",
+    "picker-basic": "androidx.picker", "picker-color": "androidx.picker"
+]
+def target = part == "recyclerview" ? JavaVersion.VERSION_1_8 : JavaVersion.VERSION_21
+
+android {
+    namespace = special[part] ?: "androidx.$part"
+    compileSdk = 37
+    compileSdkMinor = 1
+    buildToolsVersion = "36.0.0"
+    defaultConfig {
+        minSdk = 26
+        vectorDrawables.useSupportLibrary = true
+        ["consumer-rules.pro", "src/main/keepRules/rules.keep", "proguard-rules.pro",
+         "proguard-behaviors.pro", "proguard-inflater.pro"].each { path ->
+            if (file(path).exists()) consumerProguardFiles(path)
+        }
+    }
+    compileOptions {
+        sourceCompatibility = target
+        targetCompatibility = target
+    }
+    if (part == "core") buildFeatures.aidl = true
+    if (part == "design") {
+        buildFeatures.buildConfig = true
+    }
+    sourceSets.main {
+        ["res", "res-public", "src/main/res-public"].each { path ->
+            if (file(path).isDirectory()) res.srcDir(path)
+        }
+        if (part == "material") {
+            def base = "java/com/google/android/material"
+            manifest.srcFile("$base/AndroidManifest.xml")
+            java.srcDir("java")
+            kotlin.srcDir("java")
+            file(base).eachDirRecurse { folder ->
+                if (folder.name == "res" || folder.name == "res-public") res.srcDir(folder)
+            }
+        }
+    }
+}
+kotlin.compilerOptions {
+    jvmTarget.set(jvmTarget.get().class.fromTarget(target.toString()))
+    if (part == "design") freeCompilerArgs.add("-Xcontext-parameters")
+}
+
+dependencies {
+    if (part == "design") {
+        rootProject.subprojects.findAll {
+            it.name.startsWith("sesl-") && !(it.name in ["sesl-design", "sesl-stub", "sesl-picker-color"])
+        }.each { api(it) }
+        compileOnly(localModule("stub"))
+        // ColorPickerPreference references this module. It shares its R namespace
+        // with picker-basic and isn't used by GitMark at runtime.
+        compileOnly(localModule("picker-color"))
+        api(library("designLibs", "androidx-annotation"))
+        api(catalog.named("designLibs").findBundle("androidx-navigation").get())
+        ["zxing-core", "lottie", "rikka-refineRuntime", "androidx-datastore-preferences-core",
+         "androidx-preference-ktx", "androidx-activityKtx"].each {
+            implementation(library("designLibs", it))
+        }
+        // The app does not ship the optional QR scanner.
+        compileOnly(catalog.named("designLibs").findBundle("androidx-camera").get())
+        compileOnly(catalog.named("designLibs").findBundle("mlkitBarcodeScanning").get())
+    } else if (part == "stub") {
+        annotationProcessor(library("designLibs", "rikka-refineAnnotationProcessor"))
+        compileOnly(library("designLibs", "rikka-refineAnnotation"))
+    } else if (part == "material") {
+        // The Material fork declares its Android libraries as string coordinates.
+        file("build.gradle.kts").eachLine { line ->
+            def declaration = line =~ /^\s*(api|implementation|annotationProcessor)\("([^"]+)"\)/
+            if (declaration.find()) {
+                def coordinate = declaration.group(2)
+                add(declaration.group(1), coordinate.startsWith("sesl.androidx.") ?
+                    localModule(coordinate.split(":")[1]) : coordinate)
+            }
+        }
+    } else {
+        // The Jetpack fork uses its bundled version catalog. Resolve references
+        // to other SESL modules locally and keep external versions unchanged.
+        file("build.gradle.kts").eachLine { line ->
+            def declaration = line =~ /^\s*(api|implementation)\(libs\.([\w.]+)\)/
+            if (declaration.find()) {
+                def alias = declaration.group(2)
+                def dependency = library("jetpack", alias)
+                if (alias.startsWith("sesl.androidx.") || alias == "sesl.material") {
+                    dependency = localModule(dependency.get().module.name)
+                }
+                add(declaration.group(1), dependency)
+            }
+        }
+    }
+}

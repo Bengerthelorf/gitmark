@@ -1,0 +1,18 @@
+<resources>
+    <color name="brand">#315EBF</color>
+    <color name="page">#F1F1F4</color>
+    <color name="panel">#FFFFFF</color>
+    <color name="paper">#FFFFFF</color>
+    <color name="separator">#E4E4E8</color>
+    <color name="muted">#66666F</color>
+    <color name="inset">#F5F6F8</color>
+    <color name="danger">#B92726</color>
+    <color name="system_accent">@color/brand</color>
+    <color name="samsung_accent">@color/sesl_primary_dark_color_light</color>
+    <color name="folder_back">#4279DD</color>
+    <color name="folder_top">#88ACFA</color>
+    <color name="folder_bottom">#4E7DDE</color>
+    <color name="fold">#B1D0FF</color>
+    <color name="marker">#FFFFFF</color>
+    <color name="highlight">#FCE06A</color>
+</resources>

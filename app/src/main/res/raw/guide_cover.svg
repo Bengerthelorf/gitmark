@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 136" fill="none">
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#70aeff"/><stop offset=".5" stop-color="#4486f7"/><stop offset="1" stop-color="#2353cf"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#f1faff"/><stop offset="1" stop-color="#b6d8ff"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d5ecff"/><stop offset="1" stop-color="#81adfc"/>
+    </linearGradient>
+    <linearGradient id="badge" x1=".3" y1="0" x2=".8" y2="1">
+      <stop stop-color="#384779"/><stop offset="1" stop-color="#151f43"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="76" cy="121" rx="44" ry="4" fill="#3875cd" opacity=".08"/>
+  <ellipse cx="76" cy="120" rx="32" ry="2.3" fill="#3875cd" opacity=".1"/>
+  <path d="M23 29q1.2 6.5 7 7-5.8.6-7 7-1.2-6.4-7-7 5.8-.5 7-7Z" fill="#8cbaff"/>
+  <path d="M123 74q1.4 8 8.5 9-7.1.7-8.5 9-1.2-8.3-8.5-9 7.3-1 8.5-9Z" fill="#ffc24d"/>
+  <circle cx="120" cy="31" r="3" fill="#8bbafd"/>
+  <circle cx="16" cy="72" r="2.6" fill="#ffc14d"/>
+  <g transform="rotate(-13 68 65)">
+    <rect x="34" y="19" width="66" height="89" rx="10" fill="#81aafa"/>
+    <rect x="34" y="17" width="66" height="89" rx="10" fill="url(#back)"/>
+    <path d="M45 17h13v21l-6.5-4-6.5 4z" fill="#fff" opacity=".68"/>
+  </g>
+  <g transform="rotate(10 80 68)">
+    <path d="M47 31Q47 21 57 21H91L113 43V103Q113 113 103 113H57Q47 113 47 103Z" fill="#133e9e" opacity=".18" transform="translate(-2 4)"/>
+    <path d="M47 31Q47 21 57 21H91L113 43V103Q113 113 103 113H57Q47 113 47 103Z" fill="#1949be"/>
+    <path d="M47 29Q47 19 57 19H89Q92 19 95 22L110 37Q113 40 113 43V101Q113 111 103 111H57Q47 111 47 101Z" fill="url(#cover)"/>
+    <path d="M91 21v15q0 9 9 9h13v-3z" fill="#2155ca" opacity=".5"/>
+    <path d="M90 19q3 0 6 3l14 14q3 3 3 6H98q-8 0-8-8z" fill="url(#fold)"/>
+    <path d="M59 69V51h5.3l6 8.3 6-8.3H82v18h-5.4V59l-6.3 8.1-6-8.1v10Z" fill="#fff"/>
+    <path d="M91.3 51h5.4v10h5L94 70l-8-9h5.3Z" fill="#fff"/>
+    <rect x="59" y="78" width="42" height="4" rx="2" fill="#fff" opacity=".7"/>
+    <rect x="59" y="87" width="30" height="4" rx="2" fill="#fff" opacity=".7"/>
+  </g>
+  <g transform="rotate(-9 44 97)">
+    <rect x="24" y="79" width="40" height="40" rx="13" fill="#113e9b" opacity=".18"/>
+    <rect x="24" y="76" width="40" height="40" rx="13" fill="url(#badge)"/>
+    <g stroke="white" stroke-width="2.5" stroke-linecap="round">
+      <path d="M37 90v13m0 0c0-8 14-3 14-12"/>
+      <circle cx="37" cy="87" r="3.2"/><circle cx="51" cy="88" r="3.2"/><circle cx="37" cy="106" r="3.2"/>
+    </g>
+  </g>
+</svg>
